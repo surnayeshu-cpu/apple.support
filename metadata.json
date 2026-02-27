@@ -1,0 +1,5 @@
+{
+  "name": "iPhone Boot Failure Simulator",
+  "description": "A realistic simulation of an iPhone boot failure sequence leading to an emergency support call screen.",
+  "requestFramePermissions": []
+}

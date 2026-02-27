@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black flex justify-center items-center min-h-screen p-5 overflow-hidden text-[#f5f5f7];
+  }
+}
+
+@keyframes logoFadeIn {
+  0% { opacity: 0; transform: scale(0.92); filter: blur(4px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes progressFill {
+  0% { width: 0%; }
+  20% { width: 15%; }
+  35% { width: 15%; }
+  50% { width: 45%; }
+  65% { width: 48%; }
+  85% { width: 92%; }
+  100% { width: 100%; }
+}
+
+@keyframes loadingBarMove {
+  0% { width: 0%; margin-left: 0%; }
+  50% { width: 30%; margin-left: 30%; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+@keyframes failurePulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes textFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes softPulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes softGlow {
+  0% { opacity: 0.9; text-shadow: 0 0 30px rgba(255,255,255,0.3); }
+  100% { opacity: 1; text-shadow: 0 0 60px rgba(255,255,255,0.7); }
+}
+
+.animate-logo-fade-in {
+  animation: logoFadeIn 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+.animate-progress-fill {
+  animation: progressFill 3.5s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+}
+
+.animate-loading-bar-move {
+  animation: loadingBarMove 2.5s linear infinite;
+}
+
+.animate-failure-pulse {
+  animation: failurePulse 2s infinite alternate;
+}
+
+.animate-glitch {
+  animation: glitch 0.5s infinite;
+}
+
+.animate-text-flicker {
+  animation: textFlicker 1s infinite;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 1.5s infinite;
+}
+
+.animate-soft-glow {
+  animation: softGlow 3s infinite alternate;
+}
+
+.iphone-frame {
+  width: 375px;
+  height: 812px;
+  @apply bg-black rounded-[46px] relative overflow-hidden;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 0 12px #1a1a1a,
+    0 0 0 14px #333;
+}
+
+.notch {
+  @apply absolute top-0 left-1/2 -translate-x-1/2 w-[210px] h-[30px] bg-black rounded-bl-[24px] rounded-br-[24px] z-[100];
+}
+
+.screen {
+  @apply absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center transition-opacity duration-1000 z-10;
+}
